@@ -26,7 +26,6 @@ void delete_at_any_position(Node *head, int pos)
         return;
 
     Node *deleteNode = tmp->next;
-
     tmp->next = tmp->next->next;
     tmp->next->prev = tmp;
     delete deleteNode;
