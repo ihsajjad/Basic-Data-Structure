@@ -30,6 +30,18 @@ void insert_at_tail(Node *&head, Node *&tail, int val)
     tail = newnode;
 }
 
+bool reverse_list(Node *head, Node *tail)
+{
+    bool flag = true;
+    for (Node *i = head, *j = tail; i != j && j != i->prev; i = i->next, j = j->prev)
+    {
+        if (i->val != j->val)
+            flag = false;
+    }
+
+    return flag;
+}
+
 void print_forward(Node *head)
 {
     Node *tmp = head;
@@ -67,7 +79,7 @@ int main()
         insert_at_tail(head, tail, val);
     }
 
-    print_forward(head);
-    print_backward(tail);
+    bool isPlaindrome = reverse_list(head, tail);
+    cout << (isPlaindrome ? "YES" : "NO") << endl;
     return 0;
 }
